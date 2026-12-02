@@ -8,7 +8,7 @@ export default [
     "sport": "NFL",
     "category": "NFL",
     "status": "live",
-    "updated": "2026-11-18",
+    "updated": "2026-12-01",
     "title": "NFL Scouting Report Website",
     "subtitle": "Weekly opponent scouting for all 32 teams, rebuilt from play-by-play every week.",
     "card": "An automated scouting site for every NFL matchup. R loads nflverse play-by-play into DuckDB, SQL models break down each offense and defense, and the site shows where an opponent can be attacked, with every number tied to its sample size.",
