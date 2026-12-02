@@ -18,15 +18,23 @@ export default [
     "findings": [
       "Scouting notes that point to specific spots to exploit, such as a hot throw area, a run lean or the softest run lane, chosen once so the notes and the report card grade the same thing.",
       "Every number shows its sample, like “54 of 231” targets or “on 190 plays”. A “3 things to know” item needs a top or bottom 10% league rank on at least 30 plays.",
-      "A predictions tab with an Elo win probability next to the sportsbook’s, locked before kickoff and graded afterward. It shows win probability only, because my forecasting backtest found no signal against the spread or total. The weather model from that project is being connected to the site’s forecast updates.",
-      "Accountability every week: after Week 10, the site graded its own calls and predictions. Elo went 8–6 that week, and a version with margin of victory would have gone 9–5."
+      "A predictions tab that puts my forecasting model’s numbers next to the sportsbook’s. The newest model, W2, adds the game-day rain and wind forecast and refreshes after each forecast update from Thursday to Monday. It shows a win chance, a projected margin and a projected total, next to Elo and the market. These are projections to compare with the market, not picks against the spread or total. Since Week 13, W2 also picks each team’s expected starting quarterback. It checks the news first, then the depth chart, then last game’s starter, and it skips any quarterback listed as Out or Doubtful.",
+      "Accountability every week: the site grades its own calls and predictions after the games. In Week 10, Elo went 8–6, and a version with margin of victory would have gone 9–5. In Week 12 I tested a star rating on W2’s picks, kept off the site while it’s tested. The moneyline picks went 9–2 and the totals 6–5. All five picks rated 3 or 4 stars won, and the 1-star picks went 5–4, about a coin flip, which is what a 1-star rating should mean. That’s one week and 22 picks, so it shows the ratings behave sensibly, not that they make money."
+    ],
+    "extraSections": [
+      {
+        "title": "Testing the quarterback rule honestly",
+        "body": "Before switching W2 to the new starting-quarterback rule, I replayed 2026 Weeks 1–12 (179 games). The rule named the right starter 92% of the time, against 85% for simply using last game’s starter. In the 44 games where a team changed quarterbacks, it got 68 of 88 starters right, up from 35. But better starters barely moved the forecasts: the average miss on the final margin was 9.90 points with the new rule, 9.89 with last game’s starter and 10.04 with no quarterback adjustment at all. Even knowing the real starter every time only got it to 9.80. Bet records got slightly worse, on small samples. The replay also has a blind spot: past injury reports weren’t saved before kickoff, so it misses the late scratches the rule is built for. A 2020–2024 backtest of the same idea improved totals but not spreads. I put the rule live because it fixes a real failure (in Week 12 the model didn’t move when three starting quarterbacks were ruled out), and I’m grading it each week instead of claiming it helps."
+      }
     ],
     "limitations": [
       "Public data has no full personnel or coverage charting for the current season. Blitz rate and box count come from FTN charting via nflverse, and man/zone coverage uses last season’s participation data.",
       "Early in the season samples are small; the site marks them rather than hiding them.",
       "Notes are drafted from the data each week and replaced by staff notes once those are written.",
       "Ranks use the current season only. Last season’s rank is shown for context, with a caveat when a team changed play callers.",
-      "Call grading is being made fairer: skipping calls on injured top targets, grading on close games and flagging new quarterbacks. That change is in review, not live."
+      "Call grading now skips calls on injured top targets, grades on close games and flags new quarterbacks.",
+      "Next fix: stadiums with a retractable roof shouldn’t get credit for rain or wind, since the roof is often closed.",
+      "Star ratings are kept off the public site until they’ve been graded over more weeks."
     ],
     "contribution": "I designed and built the project: the definitions every model follows, the SQL models and data tests, the scouting notes and report card logic, the live site and the weekly automation.",
     "tools": [
