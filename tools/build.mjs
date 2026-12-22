@@ -28,6 +28,9 @@ const page = ({ title, description, base, body, bodyClass = '' }) => `<!doctype 
   <meta name="description" content="${esc(description)}">
   <title>${esc(title)}</title>
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="${base}assets/styles.css">
   <script src="${base}assets/site.js" defer></script>
 </head>
@@ -44,7 +47,7 @@ ${body}
 
 // ---------- Home ----------
 const card = (p, i) => `<article class="project-card">
-  <a class="project-preview" href="projects/${p.slug}/" tabindex="-1" aria-hidden="true"><img class="project-image" src="${esc(p.image)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></a>
+  <a class="project-preview" href="projects/${p.slug}/" tabindex="-1" aria-hidden="true"><img class="project-image" src="${esc(p.image)}" alt="" loading="lazy" decoding="async"></a>
   <div class="project-body">
     <div class="project-meta"><span>${esc(p.sport)}</span><span>${statusLabel(p.status).toUpperCase()}</span></div>
     <h3><a class="card-link" href="projects/${p.slug}/">${esc(p.title)}</a></h3>
