@@ -42,7 +42,7 @@ export default [
       "Star ratings have one graded live week behind them. The record on the Betting trends page will show whether they hold up.",
       "On moneylines, no version of my model beats the closing line, so totals are where it competes with the market. An early-week alert now emails me when Tuesday’s total is far from the model and tracks whether the line moves toward it before kickoff. It stays off the site until it has a record. Next I’ll study how lines move during the week, now that the odds logger is fixed."
     ],
-    "contribution": "I designed and built the project: the definitions every model follows, the SQL models and data tests, the scouting notes and report card logic, the live site and the weekly automation.",
+    "contribution": "I designed and built the project: the definitions every model follows, the SQL models and data tests, the scouting notes and report card logic, the live site and the daily automation.",
     "tools": [
       "R",
       "nflreadr",
@@ -61,7 +61,7 @@ export default [
       {
         "name": "nflverse (nflreadr / nflfastR)",
         "coverage": "Play-by-play, schedules, rosters, snap counts, trades and official injury reports; 2026 season plus earlier seasons for league baselines",
-        "refresh": "Weekly in season, with updates Thursday through Monday"
+        "refresh": "Daily automated runs in season"
       },
       {
         "name": "FTN charting via nflverse",
@@ -82,7 +82,7 @@ export default [
     },
     "tags": [
       "R · SQL · DuckDB",
-      "Automated weekly"
+      "Automated daily"
     ],
     "image": "assets/img/nfl-scout-bears.jpg",
     "imageAlt": "The live Bears scout page for Week 11 of 2026, scouting the New Orleans Saints offense for the Bears defense: injury flags for both teams, a note that data runs through Week 9 and only uses games before Week 11, and scouting notes that cite sample sizes such as 83 of 295 targets and 96 of 143 runs.",
